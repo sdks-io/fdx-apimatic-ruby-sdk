@@ -1,0 +1,41 @@
+
+# Delivery Address 1
+
+Address of the payee who received the payment
+
+*This model accepts additional fields of type Object.*
+
+## Structure
+
+`DeliveryAddress1`
+
+## Fields
+
+| Name | Type | Tags | Description |
+|  --- | --- | --- | --- |
+| `line_1` | `String` | Optional | Address line 1<br><br>**Constraints**: *Maximum Length*: `64` |
+| `line_2` | `String` | Optional | Address line 2<br><br>**Constraints**: *Maximum Length*: `64` |
+| `line_3` | `String` | Optional | Address line 3<br><br>**Constraints**: *Maximum Length*: `64` |
+| `city` | `String` | Optional | City<br><br>**Constraints**: *Maximum Length*: `64` |
+| `region` | `String` | Optional | State, Province, Territory, Canton or Prefecture. From [Universal Postal Union](https://www.upu.int/en/Postal-Solutions/Programmes-Services/Addressing-Solutions#addressing-s42-standard) as of 2-26-2020, [S42 International Address Standards](https://www.upu.int/UPU/media/upu/documents/PostCode/S42_International-Addressing-Standards.pdf). For U.S. addresses can be a 2-character code from `StateCode`. For Canadian addresses can be a 2-character code from `ProvinceTerritoryCode`<br><br>**Constraints**: *Maximum Length*: `64` |
+| `postal_code` | `String` | Optional | Postal code<br><br>**Constraints**: *Maximum Length*: `16` |
+| `country` | [`Iso3166CountryCode1`](../../doc/models/iso-3166-country-code-1.md) | Optional | Country code |
+| `type` | [`DeliveryAddressType3`](../../doc/models/delivery-address-type-3.md) | Optional | Type of address location. One of BUSINESS, DELIVERY, HOME, MAILING |
+| `primary` | `TrueClass \| FalseClass` | Optional | Whether this is the primary and first address to use for contact |
+| `additional_properties` | `Hash[String, Object]` | Optional | - |
+
+## Example
+
+```ruby
+delivery_address1 = DeliveryAddress1.new(
+  line1: 'line16',
+  line2: 'line28',
+  line3: 'line36',
+  city: 'city6',
+  region: 'region0',
+  additional_properties: {
+    'exampleAdditionalProperty' => JSON.parse('{"key1":"val1","key2":"val2"}')
+  }
+)
+```
+
